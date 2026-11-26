@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Inner Border Editor — Static Images &amp; Animated GIFs</title>
+  <title>Colocador de Borda — Imagens Estáticas &amp; GIFs Animados</title>
   <meta
     name="description"
     content="Add crisp inner borders to PNG, JPEG, WebP, and animated GIFs right in your browser while preserving full GIF animation."
@@ -22,9 +22,9 @@
       <div class="brand">
         <span class="brand-mark" aria-hidden="true"></span>
         <div>
-          <h1 class="app-title">Inner Border Editor</h1>
+          <h1 class="app-title">Colocador de Borda</h1>
           <p class="app-subtitle">
-            Insert clean inset borders into static images and animated GIFs — processed locally in your browser.
+            Adicione bordas em imagens estáticas e GIFs animados — chega de Photoshop.
           </p>
         </div>
       </div>
@@ -52,15 +52,15 @@
             </svg>
           </div>
 
-          <p class="dropzone-heading">Drop an image or animated GIF here</p>
-          <p class="dropzone-hint">Supports PNG, JPEG, WebP, and animated GIF</p>
+          <p class="dropzone-heading">Arraste uma imagem ou GIF animado aqui</p>
+          <p class="dropzone-hint">Suporta PNG, JPEG, WebP e GIFs animados</p>
 
           <div class="dropzone-actions">
             <button type="button" class="btn btn-primary" id="upload-btn">
-              Choose Image
+              Escolher Imagem
             </button>
             <button type="button" class="btn btn-ghost" id="sample-gif-btn">
-              Try sample animated GIF
+              Tente um GIF animado de exemplo
             </button>
           </div>
         </div>
@@ -75,7 +75,7 @@
               <span class="file-details" id="file-details">0 × 0 px</span>
             </div>
             <button type="button" class="btn btn-subtle" id="replace-btn">
-              Replace image
+              Substituir imagem
             </button>
           </div>
 
@@ -91,19 +91,19 @@
         <form class="controls-card" id="controls-form" novalidate>
           <div class="controls-grid">
             <div class="control-group">
-              <label class="control-label" for="color-select">Border Color</label>
+              <label class="control-label" for="color-select">Cor da Borda</label>
               <div class="select-wrap">
                 <span class="color-dot" id="color-dot" aria-hidden="true"></span>
                 <select id="color-select" class="control-select">
-                  <option value="black">Black (#000000)</option>
-                  <option value="gray">Gray (#808080)</option>
-                  <option value="custom">Custom (Hex)</option>
+                  <option value="black">Preto (#000000)</option>
+                  <option value="gray">Cinza (#808080)</option>
+                  <option value="custom">Personalizado (Hex)</option>
                 </select>
               </div>
             </div>
 
             <div class="control-group" id="custom-hex-group" hidden>
-              <label class="control-label" for="hex-input">Custom Hex</label>
+              <label class="control-label" for="hex-input">Hex Personalizado</label>
               <div class="hex-input-wrap" id="hex-input-wrap">
                 <input
                   type="color"
@@ -124,13 +124,13 @@
                 />
               </div>
               <p class="field-error" id="hex-error" role="alert" hidden>
-                Enter a valid hex code (e.g. #FF5733)
+                Digite um código hex válido (ex: #FF5733)
               </p>
             </div>
 
             <div class="control-group">
               <div class="label-row">
-                <label class="control-label" for="width-range">Border Width</label>
+                <label class="control-label" for="width-range">Largura da Borda</label>
                 <div class="px-input-wrap">
                   <input
                     type="number"
@@ -156,7 +156,7 @@
 
             <div class="control-action">
               <button type="submit" class="btn btn-primary btn-apply" id="apply-btn">
-                Apply Border
+                Aplicar Borda
               </button>
             </div>
           </div>
@@ -165,14 +165,14 @@
             <div class="progress-track" id="progress-track">
               <div class="progress-fill" id="progress-fill"></div>
             </div>
-            <span class="status-text" id="status-text">Processing…</span>
+            <span class="status-text" id="status-text">Processando…</span>
           </div>
         </form>
       </section>
     </main>
 
     <div class="drag-overlay" id="drag-overlay" hidden aria-hidden="true">
-      <div class="drag-overlay-box">Drop image to load</div>
+      <div class="drag-overlay-box">Solte a imagem para carregar</div>
     </div>
   </div>
 
