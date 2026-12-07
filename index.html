@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -30,150 +30,344 @@
       </div>
     </header>
 
-    <main class="workspace" id="workspace">
-      <!-- Upload / Drop Zone -->
-      <section
-        class="dropzone"
-        id="dropzone"
-        aria-label="Upload an image or animated GIF"
+    <!-- Mode Navigation Tabs -->
+    <nav class="mode-tabs" role="tablist" aria-label="Modos da ferramenta">
+      <button
+        type="button"
+        class="mode-tab is-active"
+        id="tab-single"
+        role="tab"
+        aria-selected="true"
+        aria-controls="panel-single"
+        data-tab="single"
       >
-        <input
-          type="file"
-          id="file-input"
-          accept="image/png,image/jpeg,image/webp,image/gif"
-          hidden
-        />
+        Editor Individual
+      </button>
+      <button
+        type="button"
+        class="mode-tab"
+        id="tab-batch"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-batch"
+        data-tab="batch"
+      >
+        Lote <span class="tab-badge">até 10</span>
+      </button>
+      <button
+        type="button"
+        class="mode-tab"
+        id="tab-analyzer"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-analyzer"
+        data-tab="analyzer"
+      >
+        Testar Necessidade de Borda
+      </button>
+    </nav>
 
-        <div class="dropzone-inner">
-          <div class="dropzone-icon" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="2.5"></rect>
-              <rect x="6.5" y="6.5" width="11" height="11" rx="0.5" stroke-dasharray="2.5 2"></rect>
-            </svg>
-          </div>
+    <main class="workspace" id="workspace">
+      <!-- TAB 1: EDITOR INDIVIDUAL -->
+      <div class="tab-panel" id="panel-single" role="tabpanel" aria-labelledby="tab-single">
+        <section
+          class="dropzone"
+          id="dropzone"
+          aria-label="Enviar uma imagem ou GIF animado"
+        >
+          <input
+            type="file"
+            id="file-input"
+            accept="image/png,image/jpeg,image/webp,image/gif"
+            hidden
+          />
 
-          <p class="dropzone-heading">Arraste uma imagem ou GIF animado aqui</p>
-          <p class="dropzone-hint">Suporta PNG, JPEG, WebP e GIFs animados</p>
-
-          <div class="dropzone-actions">
-            <button type="button" class="btn btn-primary" id="upload-btn">
-              Escolher Imagem
-            </button>
-            <!--
-            <button type="button" class="btn btn-ghost" id="sample-gif-btn">
-              Tente um GIF animado de exemplo
-            </button>-->
-          </div>
-        </div>
-      </section>
-
-      <!-- Editor Panel (revealed once an image is loaded) -->
-      <section class="editor-panel" id="editor-panel" hidden>
-        <div class="stage-card">
-          <div class="stage-meta">
-            <div class="file-info">
-              <span class="file-name" id="file-name">image.gif</span>
-              <span class="file-details" id="file-details">0 × 0 px</span>
+          <div class="dropzone-inner">
+            <div class="dropzone-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2.5"></rect>
+                <rect x="6.5" y="6.5" width="11" height="11" rx="0.5" stroke-dasharray="2.5 2"></rect>
+              </svg>
             </div>
-            <button type="button" class="btn btn-subtle" id="replace-btn">
-              Substituir imagem
-            </button>
-          </div>
 
-          <div class="preview-stage" id="preview-stage">
-            <div class="preview-frame" id="preview-frame">
-              <img id="preview-img" alt="Uploaded image preview" />
-              <div class="border-overlay" id="border-overlay" aria-hidden="true"></div>
+            <p class="dropzone-heading">Arraste uma imagem ou GIF animado aqui</p>
+            <p class="dropzone-hint">Suporta PNG, JPEG, WebP e GIFs animados</p>
+
+            <div class="dropzone-actions">
+              <button type="button" class="btn btn-primary" id="upload-btn">
+                Escolher Imagem
+              </button>
+              <!--
+              <button type="button" class="btn btn-ghost" id="sample-gif-btn">
+                Tente um GIF animado de exemplo
+              </button>-->
             </div>
           </div>
-        </div>
+        </section>
 
-        <!-- Controls Bar -->
-        <form class="controls-card" id="controls-form" novalidate>
-          <div class="controls-grid">
-            <div class="control-group">
-              <label class="control-label" for="color-select">Cor da Borda</label>
-              <div class="select-wrap">
-                <span class="color-dot" id="color-dot" aria-hidden="true"></span>
-                <select id="color-select" class="control-select">
-                  <option value="black">Preto (#000000)</option>
-                  <option value="gray">Cinza (#808080)</option>
-                  <option value="custom">Personalizado (Hex)</option>
-                </select>
+        <section class="editor-panel" id="editor-panel" hidden>
+          <div class="stage-card">
+            <div class="stage-meta">
+              <div class="file-info">
+                <span class="file-name" id="file-name">image.gif</span>
+                <span class="file-details" id="file-details">0 × 0 px</span>
+              </div>
+              <div class="stage-meta-actions">
+                <span class="diag-pill" id="single-diag-pill" hidden></span>
+                <button type="button" class="btn btn-subtle" id="replace-btn">
+                  Substituir imagem
+                </button>
               </div>
             </div>
 
-            <div class="control-group" id="custom-hex-group" hidden>
-              <label class="control-label" for="hex-input">Hex Personalizado</label>
-              <div class="hex-input-wrap" id="hex-input-wrap">
-                <input
-                  type="color"
-                  id="color-picker"
-                  class="native-swatch"
-                  value="#E63946"
-                  aria-label="Pick custom border color"
-                />
-                <input
-                  type="text"
-                  id="hex-input"
-                  class="control-input mono"
-                  value="#E63946"
-                  maxlength="7"
-                  spellcheck="false"
-                  autocomplete="off"
-                  placeholder="#FF5733"
-                />
+            <div class="preview-stage" id="preview-stage">
+              <div class="preview-frame" id="preview-frame">
+                <img id="preview-img" alt="Pré-visualização da imagem" />
+                <div class="border-overlay" id="border-overlay" aria-hidden="true"></div>
               </div>
-              <p class="field-error" id="hex-error" role="alert" hidden>
-                Digite um código hex válido (ex: #FF5733)
-              </p>
             </div>
+          </div>
 
-            <div class="control-group">
-              <div class="label-row">
-                <label class="control-label" for="width-range">Largura da Borda</label>
-                <div class="px-input-wrap">
-                  <input
-                    type="number"
-                    id="width-number"
-                    class="px-number mono"
-                    min="1"
-                    max="200"
-                    value="10"
-                    aria-label="Border width in pixels"
-                  />
-                  <span class="px-unit">px</span>
+          <form class="controls-card" id="controls-form" novalidate>
+            <div class="controls-grid">
+              <div class="control-group">
+                <label class="control-label" for="color-select">Cor da Borda</label>
+                <div class="select-wrap">
+                  <span class="color-dot" id="color-dot" aria-hidden="true"></span>
+                  <select id="color-select" class="control-select">
+                    <option value="black">Preto (#000000)</option>
+                    <option value="gray">Cinza (#808080)</option>
+                    <option value="custom">Personalizado (Hex)</option>
+                  </select>
                 </div>
               </div>
-              <input
-                type="range"
-                id="width-range"
-                class="control-range"
-                min="1"
-                max="100"
-                value="10"
-              />
+
+              <div class="control-group" id="custom-hex-group" hidden>
+                <label class="control-label" for="hex-input">Hex Personalizado</label>
+                <div class="hex-input-wrap" id="hex-input-wrap">
+                  <input
+                    type="color"
+                    id="color-picker"
+                    class="native-swatch"
+                    value="#E63946"
+                    aria-label="Selecionar cor personalizada da borda"
+                  />
+                  <input
+                    type="text"
+                    id="hex-input"
+                    class="control-input mono"
+                    value="#E63946"
+                    maxlength="7"
+                    spellcheck="false"
+                    autocomplete="off"
+                    placeholder="#FF5733"
+                  />
+                </div>
+                <p class="field-error" id="hex-error" role="alert" hidden>
+                  Digite um código hex válido (ex: #FF5733)
+                </p>
+              </div>
+
+              <div class="control-group">
+                <div class="label-row">
+                  <label class="control-label" for="width-range">Largura da Borda</label>
+                  <div class="px-input-wrap">
+                    <input
+                      type="number"
+                      id="width-number"
+                      class="px-number mono"
+                      min="1"
+                      max="200"
+                      value="10"
+                      aria-label="Largura da borda em pixels"
+                    />
+                    <span class="px-unit">px</span>
+                  </div>
+                </div>
+                <input
+                  type="range"
+                  id="width-range"
+                  class="control-range"
+                  min="1"
+                  max="100"
+                  value="10"
+                />
+              </div>
+
+              <div class="control-action">
+                <button type="submit" class="btn btn-primary btn-apply" id="apply-btn">
+                  Aplicar Borda
+                </button>
+              </div>
             </div>
 
-            <div class="control-action">
-              <button type="submit" class="btn btn-primary btn-apply" id="apply-btn">
-                Aplicar Borda
+            <div class="status-bar" id="status-bar" hidden aria-live="polite">
+              <div class="progress-track" id="progress-track">
+                <div class="progress-fill" id="progress-fill"></div>
+              </div>
+              <span class="status-text" id="status-text">Processando…</span>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <!-- TAB 2: LOTE (ATÉ 10 IMAGENS -> ZIP COM BORDA 1PX CINZA) -->
+      <div class="tab-panel" id="panel-batch" role="tabpanel" aria-labelledby="tab-batch" hidden>
+        <section
+          class="dropzone dropzone-compact"
+          id="batch-dropzone"
+          aria-label="Enviar até 10 imagens para aplicação em lote"
+        >
+          <input
+            type="file"
+            id="batch-file-input"
+            accept="image/png,image/jpeg,image/webp,image/gif"
+            multiple
+            hidden
+          />
+          <div class="dropzone-inner">
+            <div class="dropzone-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="12" height="12" rx="2"></rect>
+                <path d="M8 20h10a2 2 0 0 0 2-2V8"></path>
+              </svg>
+            </div>
+            <p class="dropzone-heading">Arraste até 10 imagens ou GIFs animados</p>
+            <p class="dropzone-hint">
+              Aplica a borda padrão (<strong>1px sólida cinza #808080</strong>) e devolve tudo em um único arquivo <code>.zip</code>
+            </p>
+            <div class="dropzone-actions">
+              <button type="button" class="btn btn-primary" id="batch-upload-btn">
+                Selecionar Imagens (até 10)
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="batch-card" id="batch-panel" hidden>
+          <div class="stage-meta">
+            <div class="file-info">
+              <span class="file-name" id="batch-count-label">0 de 10 imagens</span>
+              <span class="file-details">Padrão: borda interna 1px sólida · #808080</span>
+            </div>
+            <div class="stage-meta-actions">
+              <button type="button" class="btn btn-subtle" id="batch-add-btn">
+                + Adicionar
+              </button>
+              <button type="button" class="btn btn-subtle" id="batch-clear-btn">
+                Limpar lista
               </button>
             </div>
           </div>
 
-          <div class="status-bar" id="status-bar" hidden aria-live="polite">
-            <div class="progress-track" id="progress-track">
-              <div class="progress-fill" id="progress-fill"></div>
-            </div>
-            <span class="status-text" id="status-text">Processando…</span>
+          <ul class="batch-list" id="batch-list" aria-label="Imagens na fila do lote"></ul>
+
+          <div class="batch-footer">
+            <label class="checkbox-label">
+              <input type="checkbox" id="batch-only-needed" />
+              <span>Aplicar borda somente nas imagens que precisam (demais seguem intactas no ZIP)</span>
+            </label>
+
+            <button type="button" class="btn btn-primary" id="batch-apply-btn">
+              Aplicar Borda e Baixar ZIP
+            </button>
           </div>
-        </form>
-      </section>
+
+          <div class="status-bar batch-status-bar" id="batch-status-bar" hidden aria-live="polite">
+            <div class="progress-track" id="batch-progress-track">
+              <div class="progress-fill" id="batch-progress-fill"></div>
+            </div>
+            <span class="status-text" id="batch-status-text"></span>
+          </div>
+        </section>
+      </div>
+
+      <!-- TAB 3: TESTAR NECESSIDADE DE BORDA -->
+      <div class="tab-panel" id="panel-analyzer" role="tabpanel" aria-labelledby="tab-analyzer" hidden>
+        <section
+          class="dropzone"
+          id="analyzer-dropzone"
+          aria-label="Enviar imagem para testar necessidade de borda"
+        >
+          <input
+            type="file"
+            id="analyzer-file-input"
+            accept="image/png,image/jpeg,image/webp,image/gif"
+            hidden
+          />
+          <div class="dropzone-inner">
+            <div class="dropzone-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </div>
+            <p class="dropzone-heading">Teste se a imagem precisa de borda em fundo branco</p>
+            <p class="dropzone-hint">
+              Verifica se há branco até a última linha de pixels e se as bordas têm baixo contraste com o branco da página
+            </p>
+            <div class="dropzone-actions">
+              <button type="button" class="btn btn-primary" id="analyzer-upload-btn">
+                Escolher Imagem para Testar
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="analyzer-panel" id="analyzer-panel" hidden>
+          <div class="verdict-card" id="verdict-card">
+            <div class="verdict-header">
+              <div class="verdict-title-wrap">
+                <span class="verdict-badge" id="verdict-badge">Analisando…</span>
+                <span class="file-details" id="analyzer-file-meta"></span>
+              </div>
+              <button type="button" class="btn btn-subtle" id="analyzer-replace-btn">
+                Testar outra imagem
+              </button>
+            </div>
+
+            <ul class="verdict-reasons" id="verdict-reasons"></ul>
+
+            <div class="sides-grid" id="sides-grid"></div>
+
+            <div class="verdict-actions">
+              <label class="checkbox-label">
+                <input type="checkbox" id="analyzer-preview-border" />
+                <span>Simular com borda padrão (1px cinza #808080)</span>
+              </label>
+              <button type="button" class="btn btn-primary" id="analyzer-quick-fix-btn">
+                Aplicar borda 1px cinza e baixar
+              </button>
+            </div>
+
+            <div class="status-bar" id="analyzer-status-bar" hidden aria-live="polite">
+              <div class="progress-track" id="analyzer-progress-track">
+                <div class="progress-fill" id="analyzer-progress-fill"></div>
+              </div>
+              <span class="status-text" id="analyzer-status-text"></span>
+            </div>
+          </div>
+
+          <div class="stage-card">
+            <div class="stage-meta">
+              <div class="file-info">
+                <span class="file-name" id="analyzer-file-name">imagem.png</span>
+                <span class="file-details">Simulação sobre página branca (#FFFFFF)</span>
+              </div>
+            </div>
+            <div class="white-page-stage">
+              <div class="preview-frame preview-frame-flat" id="analyzer-preview-frame">
+                <img id="analyzer-preview-img" alt="Imagem testada sobre fundo branco" />
+                <div class="border-overlay" id="analyzer-border-overlay" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
     </main>
 
     <div class="drag-overlay" id="drag-overlay" hidden aria-hidden="true">
-      <div class="drag-overlay-box">Solte a imagem para carregar</div>
+      <div class="drag-overlay-box" id="drag-overlay-text">Solte a imagem para carregar</div>
     </div>
   </div>
 
