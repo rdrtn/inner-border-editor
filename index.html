@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <div class="page-shell">
@@ -74,13 +74,16 @@
         aria-controls="panel-ads"
         data-tab="ads"
       >
-        Padronizar <span class="tab-badge">3 formatos</span>
+        Padronizar <span class="tab-badge">até 3</span>
       </button>
     </nav>
 
     <main class="workspace" id="workspace">
-      <!-- TAB 1: EDITOR INDIVIDUAL -->
+      <!-- =============================================================== -->
+      <!-- TAB 1: EDITOR INDIVIDUAL                                        -->
+      <!-- =============================================================== -->
       <div class="tab-panel" id="panel-single" role="tabpanel" aria-labelledby="tab-single">
+        <!-- Upload / Drop Zone -->
         <section
           class="dropzone"
           id="dropzone"
@@ -116,6 +119,7 @@
           </div>
         </section>
 
+        <!-- Editor Panel (revealed once an image is loaded) -->
         <section class="editor-panel" id="editor-panel" hidden>
           <div class="stage-card">
             <div class="stage-meta">
@@ -139,6 +143,7 @@
             </div>
           </div>
 
+          <!-- Controls Bar -->
           <form class="controls-card" id="controls-form" novalidate>
             <div class="controls-grid">
               <div class="control-group">
@@ -222,7 +227,9 @@
         </section>
       </div>
 
-      <!-- TAB 2: LOTE (ATÉ 10 IMAGENS -> ZIP COM BORDA 1PX CINZA) -->
+      <!-- =============================================================== -->
+      <!-- TAB 2: LOTE (ATÉ 10 IMAGENS -> ZIP COM BORDA 1PX CINZA)         -->
+      <!-- =============================================================== -->
       <div class="tab-panel" id="panel-batch" role="tabpanel" aria-labelledby="tab-batch" hidden>
         <section
           class="dropzone dropzone-compact"
@@ -293,7 +300,9 @@
         </section>
       </div>
 
-      <!-- TAB 3: TESTAR NECESSIDADE DE BORDA -->
+      <!-- =============================================================== -->
+      <!-- TAB 3: TESTAR NECESSIDADE DE BORDA                              -->
+      <!-- =============================================================== -->
       <div class="tab-panel" id="panel-analyzer" role="tabpanel" aria-labelledby="tab-analyzer" hidden>
         <section
           class="dropzone"
@@ -326,6 +335,7 @@
         </section>
 
         <section class="analyzer-panel" id="analyzer-panel" hidden>
+          <!-- Verdict Card -->
           <div class="verdict-card" id="verdict-card">
             <div class="verdict-header">
               <div class="verdict-title-wrap">
@@ -359,6 +369,7 @@
             </div>
           </div>
 
+          <!-- Pure White Page Simulation Stage -->
           <div class="stage-card">
             <div class="stage-meta">
               <div class="file-info">
@@ -376,17 +387,20 @@
         </section>
       </div>
 
-      <!-- TAB 4: DISPLAY ADS (BILLBOARD, RETÂNGULO MÉDIO, MOBILE) -->
+      <!-- =============================================================== -->
+      <!-- TAB 4: PADRONIZAR DISPLAY ADS (ATÉ 3 PEÇAS SIMULTÂNEAS)         -->
+      <!-- =============================================================== -->
       <div class="tab-panel" id="panel-ads" role="tabpanel" aria-labelledby="tab-ads" hidden>
         <section
           class="dropzone"
           id="ads-dropzone"
-          aria-label="Enviar peça de Display Ads para adequação de dimensões e peso"
+          aria-label="Enviar até 3 peças de Display Ads para adequação de dimensões e peso"
         >
           <input
             type="file"
             id="ads-file-input"
             accept="image/png,image/jpeg,image/webp,image/gif"
+            multiple
             hidden
           />
           <div class="dropzone-inner">
@@ -396,20 +410,40 @@
                 <path d="M7 9h10M7 13h6"></path>
               </svg>
             </div>
-            <p class="dropzone-heading">Adeque banners para Display Ads (dimensão e peso)</p>
+            <p class="dropzone-heading">Adeque até 3 banners de Display Ads de uma vez</p>
             <p class="dropzone-hint">
               Billboard (970×250 · 250 KB) · Retângulo Médio (300×250 · 150 KB) · Mobile (320×100 · 150 KB)<br />
               Estáticos saem em <strong>JPG</strong> (sem transparência) e <strong>GIFs animados</strong> mantêm a animação
             </p>
             <div class="dropzone-actions">
               <button type="button" class="btn btn-primary" id="ads-upload-btn">
-                Escolher Peça (JPG, PNG ou GIF)
+                Escolher Peças (até 3 arquivos)
               </button>
             </div>
           </div>
         </section>
 
         <section class="ads-panel" id="ads-panel" hidden>
+          <!-- Queue Strip (up to 3 files) -->
+          <div class="ads-queue-card" id="ads-queue-card">
+            <div class="stage-meta">
+              <div class="file-info">
+                <span class="file-name" id="ads-queue-count">1 de 3 peças</span>
+                <span class="file-details">Clique em uma peça para ajustar preset, corte ou borda</span>
+              </div>
+              <div class="stage-meta-actions">
+                <button type="button" class="btn btn-subtle" id="ads-add-btn">
+                  + Adicionar
+                </button>
+                <button type="button" class="btn btn-subtle" id="ads-clear-btn">
+                  Limpar tudo
+                </button>
+              </div>
+            </div>
+            <div class="ads-queue-grid" id="ads-queue-grid" role="tablist" aria-label="Peças carregadas"></div>
+          </div>
+
+          <!-- Active Item Configuration & Diagnosis Card -->
           <div class="ads-card">
             <div class="stage-meta">
               <div class="file-info">
@@ -417,23 +451,27 @@
                 <span class="file-details" id="ads-file-meta">0 × 0 px</span>
               </div>
               <button type="button" class="btn btn-subtle" id="ads-replace-btn">
-                Trocar peça
+                Trocar esta peça
               </button>
             </div>
 
             <div class="ads-body">
+              <!-- Preset Selector -->
               <div class="ads-section">
                 <span class="control-label">1. Formato de destino (Preset)</span>
                 <div class="preset-grid" id="ads-preset-grid" role="radiogroup" aria-label="Formatos de Display Ads"></div>
               </div>
 
+              <!-- Proportion Diagnosis Banner -->
               <div class="ads-diagnosis" id="ads-diagnosis-box"></div>
 
+              <!-- Fit Strategy Selector -->
               <div class="ads-section">
                 <span class="control-label">2. Estratégia de ajuste de proporção</span>
                 <div class="fit-mode-grid" id="ads-mode-grid" role="radiogroup" aria-label="Estratégia de ajuste"></div>
               </div>
 
+              <!-- Contextual Anchor (Cover + Crop) -->
               <div class="ads-subcontrol" id="ads-anchor-wrap" hidden>
                 <span class="control-label">Posição do corte (Ancoragem)</span>
                 <div class="anchor-pills" id="ads-anchor-pills">
@@ -445,6 +483,7 @@
                 </div>
               </div>
 
+              <!-- Contextual Pad Color (Contain + Pad) -->
               <div class="ads-subcontrol" id="ads-pad-wrap" hidden>
                 <span class="control-label">Cor de preenchimento lateral/vertical</span>
                 <div class="pad-color-row">
@@ -462,6 +501,7 @@
                 </div>
               </div>
 
+              <!-- Border Integration + Export CTAs -->
               <div class="ads-footer">
                 <div class="ads-border-opt">
                   <label class="checkbox-label">
@@ -471,11 +511,17 @@
                   <span class="diag-pill" id="ads-border-badge" hidden></span>
                 </div>
 
-                <button type="button" class="btn btn-primary" id="ads-export-btn">
-                  Adequar e Baixar (.jpg)
-                </button>
+                <div class="ads-export-actions">
+                  <button type="button" class="btn btn-ghost" id="ads-export-single-btn" hidden>
+                    Baixar só esta
+                  </button>
+                  <button type="button" class="btn btn-primary" id="ads-export-btn">
+                    Adequar e Baixar (.jpg)
+                  </button>
+                </div>
               </div>
 
+              <!-- Progress / Status -->
               <div class="status-bar" id="ads-status-bar" hidden aria-live="polite">
                 <div class="progress-track" id="ads-progress-track">
                   <div class="progress-fill" id="ads-progress-fill"></div>
@@ -483,10 +529,12 @@
                 <span class="status-text" id="ads-status-text"></span>
               </div>
 
+              <!-- Post-export AdOps Checklist -->
               <div class="ads-checklist" id="ads-checklist" hidden></div>
             </div>
           </div>
 
+          <!-- Live Exact-Ratio Preview on White Page -->
           <div class="stage-card">
             <div class="stage-meta">
               <div class="file-info">
@@ -507,6 +555,6 @@
     </div>
   </div>
 
-  <script type="module" src="app.js?v=4"></script>
+  <script type="module" src="app.js?v=5"></script>
 </body>
 </html>
