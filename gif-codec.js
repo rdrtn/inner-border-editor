@@ -491,7 +491,7 @@ export function drawInnerBorderRgba(rgba, width, height, borderPx, rgb) {
  *   transparentIndex: number
  * }}
  */
-function quantizeFrame(rgba, pinnedRgb) {
+function quantizeFrame(rgba, pinnedRgb, maxColors = 256) {
   const pixelCount = rgba.length >> 2;
   const indices = new Uint8Array(pixelCount);
 
@@ -504,7 +504,8 @@ function quantizeFrame(rgba, pinnedRgb) {
     }
   }
 
-  const maxOpaqueColors = hasTransparency ? 255 : 256;
+  const paletteCap = Math.max(2, Math.min(256, Math.round(maxColors) || 256));
+  const maxOpaqueColors = hasTransparency ? Math.max(1, paletteCap - 1) : paletteCap;
   const exactMap = new Map();
   const exactColors = []; // [r, g, b, ...]
 
@@ -911,6 +912,7 @@ export async function encodeGif({
   loopCount = 0,
   frames,
   pinnedRgb = null,
+  maxColors = 256,
   onProgress = null,
 }) {
   const writer = new ByteWriter(Math.max(65536, width * height * frames.length));
@@ -939,7 +941,7 @@ export async function encodeGif({
 
   for (let i = 0; i < frames.length; i++) {
     const frame = frames[i];
-    const q = quantizeFrame(frame.rgba, pinnedRgb);
+    const q = quantizeFrame(frame.rgba, pinnedRgb, maxColors);
 
     // Graphic Control Extension
     // Use disposal = 2 (restore to background/transparent) when frame has transparency
