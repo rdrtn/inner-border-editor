@@ -65,6 +65,17 @@
       >
         Testar Necessidade de Borda
       </button>
+      <button
+        type="button"
+        class="mode-tab"
+        id="tab-ads"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-ads"
+        data-tab="ads"
+      >
+        Padronizar <span class="tab-badge">3 formatos</span>
+      </button>
     </nav>
 
     <main class="workspace" id="workspace">
@@ -360,6 +371,130 @@
                 <img id="analyzer-preview-img" alt="Imagem testada sobre fundo branco" />
                 <div class="border-overlay" id="analyzer-border-overlay" aria-hidden="true"></div>
               </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <!-- TAB 4: DISPLAY ADS (BILLBOARD, RETÂNGULO MÉDIO, MOBILE) -->
+      <div class="tab-panel" id="panel-ads" role="tabpanel" aria-labelledby="tab-ads" hidden>
+        <section
+          class="dropzone"
+          id="ads-dropzone"
+          aria-label="Enviar peça de Display Ads para adequação de dimensões e peso"
+        >
+          <input
+            type="file"
+            id="ads-file-input"
+            accept="image/png,image/jpeg,image/webp,image/gif"
+            hidden
+          />
+          <div class="dropzone-inner">
+            <div class="dropzone-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                <path d="M7 9h10M7 13h6"></path>
+              </svg>
+            </div>
+            <p class="dropzone-heading">Adeque banners para Display Ads (dimensão e peso)</p>
+            <p class="dropzone-hint">
+              Billboard (970×250 · 250 KB) · Retângulo Médio (300×250 · 150 KB) · Mobile (320×100 · 150 KB)<br />
+              Estáticos saem em <strong>JPG</strong> (sem transparência) e <strong>GIFs animados</strong> mantêm a animação
+            </p>
+            <div class="dropzone-actions">
+              <button type="button" class="btn btn-primary" id="ads-upload-btn">
+                Escolher Peça (JPG, PNG ou GIF)
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="ads-panel" id="ads-panel" hidden>
+          <div class="ads-card">
+            <div class="stage-meta">
+              <div class="file-info">
+                <span class="file-name" id="ads-file-name">banner.png</span>
+                <span class="file-details" id="ads-file-meta">0 × 0 px</span>
+              </div>
+              <button type="button" class="btn btn-subtle" id="ads-replace-btn">
+                Trocar peça
+              </button>
+            </div>
+
+            <div class="ads-body">
+              <div class="ads-section">
+                <span class="control-label">1. Formato de destino (Preset)</span>
+                <div class="preset-grid" id="ads-preset-grid" role="radiogroup" aria-label="Formatos de Display Ads"></div>
+              </div>
+
+              <div class="ads-diagnosis" id="ads-diagnosis-box"></div>
+
+              <div class="ads-section">
+                <span class="control-label">2. Estratégia de ajuste de proporção</span>
+                <div class="fit-mode-grid" id="ads-mode-grid" role="radiogroup" aria-label="Estratégia de ajuste"></div>
+              </div>
+
+              <div class="ads-subcontrol" id="ads-anchor-wrap" hidden>
+                <span class="control-label">Posição do corte (Ancoragem)</span>
+                <div class="anchor-pills" id="ads-anchor-pills">
+                  <button type="button" class="anchor-pill is-active" data-anchor="center">Centro</button>
+                  <button type="button" class="anchor-pill" data-anchor="top">Topo</button>
+                  <button type="button" class="anchor-pill" data-anchor="bottom">Base</button>
+                  <button type="button" class="anchor-pill" data-anchor="left">Esquerda</button>
+                  <button type="button" class="anchor-pill" data-anchor="right">Direita</button>
+                </div>
+              </div>
+
+              <div class="ads-subcontrol" id="ads-pad-wrap" hidden>
+                <span class="control-label">Cor de preenchimento lateral/vertical</span>
+                <div class="pad-color-row">
+                  <input
+                    type="color"
+                    id="ads-pad-picker"
+                    class="native-swatch"
+                    value="#FFFFFF"
+                    aria-label="Cor de preenchimento"
+                  />
+                  <span class="mono pad-hex-label" id="ads-pad-hex">#FFFFFF</span>
+                  <button type="button" class="btn btn-subtle" id="ads-pad-auto-btn">
+                    Usar cor das bordas
+                  </button>
+                </div>
+              </div>
+
+              <div class="ads-footer">
+                <div class="ads-border-opt">
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="ads-add-border" />
+                    <span>Aplicar borda padrão (1px cinza #808080)</span>
+                  </label>
+                  <span class="diag-pill" id="ads-border-badge" hidden></span>
+                </div>
+
+                <button type="button" class="btn btn-primary" id="ads-export-btn">
+                  Adequar e Baixar (.jpg)
+                </button>
+              </div>
+
+              <div class="status-bar" id="ads-status-bar" hidden aria-live="polite">
+                <div class="progress-track" id="ads-progress-track">
+                  <div class="progress-fill" id="ads-progress-fill"></div>
+                </div>
+                <span class="status-text" id="ads-status-text"></span>
+              </div>
+
+              <div class="ads-checklist" id="ads-checklist" hidden></div>
+            </div>
+          </div>
+
+          <div class="stage-card">
+            <div class="stage-meta">
+              <div class="file-info">
+                <span class="file-name">Prévia do formato final</span>
+                <span class="file-details" id="ads-preview-meta">Sobre página branca (#FFFFFF)</span>
+              </div>
+            </div>
+            <div class="white-page-stage ads-preview-stage">
+              <canvas id="ads-preview-canvas" class="ads-preview-canvas"></canvas>
             </div>
           </div>
         </section>
